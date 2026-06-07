@@ -1,0 +1,16 @@
+# Ignora pastas ocultas e de cache do Visual Studio
+.vs/
+*.user
+*.suo
+*.db
+*.opendb
+*.VC.db
+
+# Ignora pastas de compilação (Binários não vão pro GitHub)
+x64/
+Debug/
+Release/
+*.exe
+*.obj
+*.pdb
+*.ilk
