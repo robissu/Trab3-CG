@@ -20,7 +20,7 @@ int screenWidth = 800, screenHeight = 600;
 Terreno terreno;
 Veiculo triciclo;
 bool muitoOndulado = false;
-
+bool pontosControle = false;
 // Instância para controle de taxa de quadros
 Frames controleFrames;
 float fpsAtual = 0.0f;
@@ -117,15 +117,18 @@ void render() {
     }
 
     // 3. DESENHA OS PONTOS DE CONTROLE (Bolinhas Vermelhas)
-    CV::color(2);
-    for (int i = 0; i < 10; i++) {
-        for (int j = 0; j < 10; j++) {
-            Vector2 cp_2d;
-            if (aplicarCamera(terreno.cp[i][j], cp_2d)) {
-                CV::circleFill(cp_2d.x, cp_2d.y, 2, 6);
+    if (pontosControle) {
+        CV::color(2);
+        for (int i = 0; i < 10; i++) {
+            for (int j = 0; j < 10; j++) {
+                Vector2 cp_2d;
+                if (aplicarCamera(terreno.cp[i][j], cp_2d)) {
+                    CV::circleFill(cp_2d.x, cp_2d.y, 2, 6);
+                }
             }
         }
     }
+    
 
     // 4. DESENHA O VEÍCULO (Triciclo)
     Vector3 w1, w2, w3;
@@ -168,6 +171,11 @@ void keyboard(int key) {
         muitoOndulado = !muitoOndulado;
         terreno.gerar(muitoOndulado);
     }
+
+    if (key == 'p' || key == 'P') {
+        pontosControle = !pontosControle;
+    }
+
 
     if (key == 201 || key == 'w' || key == 'W') teclaFrente = true;
     if (key == 203 || key == 's' || key == 'S') teclaTras = true;
