@@ -5,15 +5,14 @@
 #include <vector>
 #include <stdlib.h>
 
-// Estrutura simples para armazenar uma linha 3D do wireframe
-struct Aresta3D {
-    Vector3 p1, p2;
+struct Quad3D {
+    Vector3 p[4]; // 0=topo-esq, 1=topo-dir, 2=base-dir, 3=base-esq
 };
 
 class Terreno {
 public:
-    Vector3 cp[10][10];          // Matriz 10x10 de pontos de controle
-    std::vector<Aresta3D> malha; // Vetor que armazena todas as linhas a serem desenhadas
+    Vector3 cp[10][10];
+    std::vector<Quad3D> quads;
 
     Terreno() {
         gerar(false); // Inicia como "pouco ondulado"
@@ -95,20 +94,17 @@ public:
             }
         }
 
-        // 2. Calcula as arestas da malha
-        malha.clear();
-        int passos = 4; // 4x4 quadrados requerem 5 pontos (0, 0.25, 0.5, 0.75, 1.0)
+        quads.clear();
+        int passos = 4;
         float step = 1.0f / passos;
 
-        // Loop nos 3 patches em X e 3 patches em Z
         for (int px = 0; px < 3; px++) {
             for (int pz = 0; pz < 3; pz++) {
-                int startX = px * 3; // Os patches compartilham bordas (0, 3, 6)
+                int startX = px * 3;
                 int startZ = pz * 3;
 
                 Vector3 pts[5][5];
 
-                // Extrai os vértices do patch curvo
                 for (int iu = 0; iu <= passos; iu++) {
                     for (int iv = 0; iv <= passos; iv++) {
                         float u = iu * step;
@@ -117,17 +113,14 @@ public:
                     }
                 }
 
-                // Cria as linhas conectando os vértices extraídos (wireframe)
-                for (int iu = 0; iu <= passos; iu++) {
-                    for (int iv = 0; iv <= passos; iv++) {
-                        if (iu < passos) {
-                            Aresta3D a = { pts[iu][iv], pts[iu + 1][iv] };
-                            malha.push_back(a);
-                        }
-                        if (iv < passos) {
-                            Aresta3D a = { pts[iu][iv], pts[iu][iv + 1] };
-                            malha.push_back(a);
-                        }
+                for (int iu = 0; iu < passos; iu++) {
+                    for (int iv = 0; iv < passos; iv++) {
+                        Quad3D q;
+                        q.p[0] = pts[iu][iv];
+                        q.p[1] = pts[iu + 1][iv];
+                        q.p[2] = pts[iu + 1][iv + 1];
+                        q.p[3] = pts[iu][iv + 1];
+                        quads.push_back(q);
                     }
                 }
             }

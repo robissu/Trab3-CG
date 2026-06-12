@@ -10,8 +10,9 @@ public:
     float x, z;
     float angulo;
 
-    float distFrente = 1.2f;
-    float distTras = 1.0f;
+    float distFrente  = 1.2f;
+    float distTras    = 1.0f;
+    float alturaCorpo = 1.0f; // elevacao dos vertices do topo em relacao as rodas
 
     Veiculo() {
         x = 0.0f;
@@ -80,6 +81,15 @@ public:
         p1 = terreno.getPontoSuperficie(w1x, w1z);
         p2 = terreno.getPontoSuperficie(w2x, w2z);
         p3 = terreno.getPontoSuperficie(w3x, w3z);
+    }
+
+    // Retorna os 3 vertices do topo do corpo, elevados alturaCorpo acima das rodas.
+    // Junto com obterRodas, os 6 vertices formam um prisma triangular.
+    void obterTopo(Terreno& terreno, Vector3& t1, Vector3& t2, Vector3& t3) {
+        obterRodas(terreno, t1, t2, t3);
+        t1.y += alturaCorpo;
+        t2.y += alturaCorpo;
+        t3.y += alturaCorpo;
     }
 };
 

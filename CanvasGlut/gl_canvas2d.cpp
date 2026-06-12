@@ -97,6 +97,16 @@ void CV::rectFill( Vector2 p1, Vector2 p2 )
       glVertex2d(p2.x, p1.y);
    glEnd();
 }
+void CV::rectFill(Vector2 p1, Vector2 p2, Vector2 p3, Vector2 p4)
+{
+    glBegin(GL_QUADS);
+        glVertex2d(p1.x, p1.y);
+        glVertex2d(p2.x, p2.y);
+        glVertex2d(p3.x, p3.y);
+        glVertex2d(p4.x, p4.y);
+    glEnd();
+}
+
 
 void CV::polygon(float vx[], float vy[], int elems)
 {
