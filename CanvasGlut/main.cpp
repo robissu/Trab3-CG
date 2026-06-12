@@ -1,3 +1,16 @@
+// Trabalho 3 CG - Robson Daniel Marchesan //
+/*
+Foram usadas curvas de bezier para gerar o terreno
+Clique e arraste com o mouse para rotacionar a camera
+Clique P no teclado para mostrar ou ocultar os pontos de controle
+Clique M para alternar entre mais ou menos ondulado
+O veiculo possui um polígono triangular como corpo e 3 rodas
+Para ocultar as faces eu usei o algoritmo do pintor onde eu faço uma media com a distancia Z dos 4 vertices de cada face e ordeno em um vetor
+os que estão mais a frente um dos outros baseado na posição e orientação atual da simulação em relação a acmera
+Para desenhar as faces eu fiz uma sobrecarga da funcao rectFill do canvas, passando os 4 vertices e pintando de branco, depois pintando as arestas de
+forma que ocultem as que estão atrás
+*/
+
 #define _CRT_SECURE_NO_WARNINGS
 #pragma warning(disable:4996)
 

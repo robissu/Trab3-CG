@@ -174,7 +174,6 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="..\..\Trab2RobsonDanielMarchesan\CanvasGlut\Frames.h" />
-    <ClInclude Include="Bola.h" />
     <ClInclude Include="gl_canvas2d.h" />
     <ClInclude Include="Terreno.h" />
     <ClInclude Include="Vector2.h" />
